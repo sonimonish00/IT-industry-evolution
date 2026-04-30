@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Industry Timeline — The Moments That Mattered</title>
+  <meta name="description"
+    content="An interactive chronological timeline of the most impactful moments in the evolution of the IT industry, from 1936 to 2026.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #0a0a0c;
+      --surface: #111114;
+      --border: #1e1e24;
+      --text: #e4e4e7;
+      --muted: #71717a;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, .15);
+      --accent-soft: #818cf8;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- Header --- */
+    header {
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      background: radial-gradient(ellipse at 50% 0%, var(--accent-glow), transparent 70%);
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: .5rem;
+    }
+
+    header h1 span {
+      color: var(--accent-soft)
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: .95rem;
+      max-width: 480px;
+      margin: 0 auto
+    }
+
+    /* --- Era Filter --- */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      padding: 1rem 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: linear-gradient(var(--bg) 60%, transparent);
+    }
+
+    .filters button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: .4rem .9rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      cursor: pointer;
+      transition: .2s;
+      font-family: inherit;
+    }
+
+    .filters button:hover,
+    .filters button.active {
+      color: var(--accent-soft);
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* --- Timeline --- */
+    .timeline {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+      transform: translateX(-50%);
+    }
+
+    @media(max-width:600px) {
+      .timeline::before {
+        left: 1.5rem
+      }
+    }
+
+    /* --- Event Node --- */
+    .event {
+      position: relative;
+      width: 48%;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .event.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .event:nth-child(odd) {
+      margin-left: auto;
+      padding-left: 2rem
+    }
+
+    .event:nth-child(even) {
+      margin-right: auto;
+      padding-right: 2rem;
+      text-align: right
+    }
+
+    @media(max-width:600px) {
+
+      .event,
+      .event:nth-child(odd),
+      .event:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 3rem;
+        padding-right: 0;
+        text-align: left;
+      }
+    }
+
+    /* Dot on the line */
+    .event::before {
+      content: '';
+      position: absolute;
+      top: .35rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      z-index: 2;
+      transition: box-shadow .3s;
+    }
+
+    .event:nth-child(odd)::before {
+      left: -5px
+    }
+
+    .event:nth-child(even)::before {
+      right: -5px
+    }
+
+    @media(max-width:600px) {
+
+      .event::before,
+      .event:nth-child(odd)::before,
+      .event:nth-child(even)::before {
+        left: calc(1.5rem - 5px);
+        right: auto;
+      }
+    }
+
+    .event:hover::before {
+      box-shadow: 0 0 12px var(--accent)
+    }
+
+    .year {
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .2rem;
+    }
+
+    .event h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: .25rem;
+      letter-spacing: -.01em;
+    }
+
+    .event p {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: .6rem;
+      padding: .15rem .45rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-top: .35rem;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .7rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* hide filtered */
+    .event.hidden {
+      display: none
+    }
+  </style>
+</head>
+
+<body>
+  <a href="ai_era.html">Go to AI ERA evolution Page</a>
+  <header>
+    <h1>The <span>IT Industry</span> Timeline</h1>
+    <p>Only the moments that bent the arc of computing. 1936 – 2026.</p>
+  </header>
+
+  <nav class="filters" aria-label="Filter by era">
+    <button class="active" data-era="all">All</button>
+    <button data-era="foundations">Foundations</button>
+    <button data-era="mainframe">Mainframe</button>
+    <button data-era="pc">PC Era</button>
+    <button data-era="internet">Internet</button>
+    <button data-era="social">Web 2.0</button>
+    <button data-era="mobile">Mobile &amp; Cloud</button>
+    <button data-era="ai">AI Era</button>
+  </nav>
+
+  <main class="timeline" id="timeline"></main>
+
+  <footer>Compiled April 2026 · Curated from the IT Industry Master Registry</footer>
+
+  <script>
+    const DATA = [
+      // — Foundations —
+      { y: "1936", t: "Turing Machine", d: "Alan Turing defines computation itself — a theoretical machine that becomes the blueprint for every computer ever built.", era: "foundations" },
+      { y: "1945", t: "Von Neumann Architecture", d: "Store programs in memory alongside data. No more rewiring machines for each task. Every modern CPU still follows this design.", era: "foundations" },
+      { y: "1947", t: "The Transistor", d: "Bell Labs invents a tiny electronic switch in semiconductor. Replaces room-sized vacuum tubes. Foundation of all microchips.", era: "foundations" },
+      { y: "1958", t: "Integrated Circuit", d: "Kilby and Noyce put multiple transistors on a single chip. The microchip is born — the most consequential invention of the 20th century.", era: "foundations" },
+
+      // — Mainframe —
+      { y: "1957", t: "FORTRAN", d: "First high-level programming language. Scientists write math, not binary. Still used in climate modeling in 2026.", era: "mainframe" },
+      { y: "1964", t: "IBM System/360", d: "First family of compatible computers. Write once, run on any model. IBM dominates enterprise computing for decades.", era: "mainframe" },
+      { y: "1969", t: "Unix & ARPANET", d: "Unix: the portable OS ancestor of Linux, macOS, Android. ARPANET: the US military network that becomes the Internet.", era: "mainframe" },
+      { y: "1971", t: "Intel 4004", d: "First commercial microprocessor — an entire CPU on one chip. 2,300 transistors. Leads directly to the x86 empire.", era: "mainframe" },
+      { y: "1972", t: "C Language", d: "Dennis Ritchie creates C to write Unix. Fast yet readable. Parent of C++, Java, Python, JavaScript — nearly everything.", era: "mainframe" },
+
+      // — PC Era —
+      { y: "1975", t: "Microsoft Founded", d: "Gates and Allen write BASIC for the Altair. The software-only company model is born. Later becomes the world's most valuable firm.", era: "pc" },
+      { y: "1976", t: "Apple Founded", d: "Jobs and Wozniak build the Apple I. One year later, the Apple II becomes the first mass-market personal computer.", era: "pc" },
+      { y: "1981", t: "IBM PC & MS-DOS", d: "IBM's open-architecture PC creates the clone industry. MS-DOS becomes the OS standard. The PC era explodes.", era: "pc" },
+      { y: "1984", t: "Macintosh & GNU", d: "Mac brings GUI to the masses — point and click replaces command lines. Stallman launches GNU, seeding the open-source movement.", era: "pc" },
+      { y: "1985", t: "Windows 1.0", d: "Microsoft's first GUI layer over DOS. Clunky at launch, it evolves into the OS running 73% of desktops by 2026.", era: "pc" },
+      { y: "1989", t: "World Wide Web Proposed", d: "Tim Berners-Lee at CERN proposes linked documents over a network. HTTP, HTML, URLs. The most consequential software proposal in history.", era: "pc" },
+      { y: "1991", t: "Linux Kernel", d: "Linus Torvalds, age 21, posts a free OS kernel. Today it runs 100% of top-500 supercomputers, all Android phones, and 96% of web servers.", era: "pc" },
+      { y: "1993", t: "Mosaic Browser", d: "First browser to show images with text. Makes the web visual and usable by ordinary people. Becomes Netscape.", era: "pc" },
+
+      // — Internet —
+      { y: "1994", t: "Amazon & Netscape", d: "Bezos starts selling books online. Netscape adds SSL encryption. E-commerce and secure browsing are born together.", era: "internet" },
+      { y: "1995", t: "Java & Windows 95", d: "Java: write once, run anywhere. Windows 95: the Start Menu, taskbar, and bundled Internet Explorer bring computing to the masses.", era: "internet" },
+      { y: "1996", t: "Hotmail", d: "Sabeer Bhatia (Bangalore-born) creates free web email. Acquired by Microsoft for $400M. Proves Indian founders can build global products.", era: "internet" },
+      { y: "1998", t: "Google", d: "PageRank makes search actually work. Sundar Pichai (Chennai-born) later becomes CEO. Grows into a $2T empire.", era: "internet" },
+      { y: "1999", t: "Salesforce", d: "Software as a Service — access your CRM through a browser, not installed software. The 'No Software' model that reshapes enterprise tech.", era: "internet" },
+
+      // — Web 2.0 / Social —
+      { y: "2001", t: "Wikipedia", d: "Free encyclopedia anyone can edit. 60M+ articles in 300 languages. Knowledge becomes open and collaborative.", era: "social" },
+      { y: "2004", t: "Facebook & Gmail", d: "Facebook turns social connections into a platform (3B users by 2026). Gmail offers 1GB storage — 100× competitors. Web becomes personal.", era: "social" },
+      { y: "2005", t: "YouTube & Android", d: "User-generated video at scale. Google acquires both. YouTube: 2B users. Android: 3B devices. The two pillars of mobile content.", era: "social" },
+      { y: "2006", t: "AWS", d: "Amazon rents computing power by the hour. Startups no longer need $500K in servers. Cloud computing begins. $100B+ revenue by 2026.", era: "social" },
+      { y: "2007", t: "iPhone", d: "Touchscreen, no keyboard, internet in your pocket. Kills BlackBerry, Nokia. Creates the app economy. Most profitable product line in history.", era: "social" },
+      { y: "2008", t: "App Store & GitHub", d: "Apple creates a marketplace for mobile software. GitHub becomes the social network for code. Both reshape how software is built and distributed.", era: "social" },
+      { y: "2009", t: "WhatsApp & Bitcoin", d: "Free messaging kills SMS. 2B+ users, dominant in 100+ countries. Bitcoin proves decentralized digital money is possible.", era: "social" },
+
+      // — Mobile & Cloud —
+      { y: "2010", t: "Instagram", d: "Mobile-first photo sharing. Acquired for $1B. 2B users. Births the creator economy.", era: "mobile" },
+      { y: "2013", t: "Docker & React.js", d: "Docker containers make 'it works on my machine' obsolete. React components make complex UIs maintainable. Both become industry standards.", era: "mobile" },
+      { y: "2014", t: "Kubernetes", d: "Google open-sources its container orchestration system. Becomes the infrastructure layer for all cloud-native applications.", era: "mobile" },
+      { y: "2015", t: "TensorFlow", d: "Google open-sources its ML framework. Co-created by Rajat Monga (Indian). Democratizes AI model building worldwide.", era: "mobile" },
+      { y: "2016", t: "UPI & Jio", d: "India's UPI enables instant free bank transfers — 14B+ txns/month by 2026. Jio drops data costs 95%, bringing 450M Indians online.", era: "mobile" },
+      { y: "2017", t: "Transformer Architecture", d: "'Attention Is All You Need' — a new neural network design that processes sequences in parallel. Foundation of GPT, Gemini, Claude, and all modern AI.", era: "mobile" },
+
+      // — AI Era —
+      { y: "2012", t: "AlexNet", d: "Deep neural network halves image recognition errors overnight. The moment practitioners realize deep learning actually works.", era: "ai" },
+      { y: "2020", t: "GPT-3", d: "175 billion parameters. Writes code, essays, poetry with no task-specific training. Proves language models are the most general AI capability yet.", era: "ai" },
+      { y: "Nov 2022", t: "ChatGPT", d: "100M users in 60 days — fastest product adoption in history. Conversational AI goes mainstream. The entire industry restructures around LLMs.", era: "ai" },
+      { y: "2023", t: "LLaMA & Copilot", d: "Meta open-sources frontier AI models. GitHub Copilot makes AI pair-programming standard. Open-source vs. closed becomes AI's defining tension.", era: "ai" },
+      { y: "2023", t: "Gemini & MCP", d: "Google ships multimodal AI across all products. Anthropic creates MCP — a universal 'USB port' standard for AI-to-tool connections.", era: "ai" },
+      { y: "2024", t: "GPT-4o & Perplexity", d: "Omni-modal AI with real-time voice. Perplexity (CEO: Aravind Srinivas, IIT Madras) challenges Google's core search business with AI answers.", era: "ai" },
+      { y: "2025", t: "DeepSeek R1", d: "Chinese open-source model matches frontier US AI at 1/50th the cost. Nvidia loses $600B in one day. The AI cost curve collapses.", era: "ai" },
+      { y: "2026", t: "AI Agents Era", d: "AI shifts from answering questions to doing work. Agentic frameworks, tool-use, and autonomous multi-step workflows become the new software paradigm.", era: "ai" },
+    ];
+
+    // Sort by a numeric approximation of year
+    function yearNum(y) { const m = y.match(/\d{4}/); return m ? parseInt(m[0]) : 9999; }
+    DATA.sort((a, b) => yearNum(a.y) - yearNum(b.y));
+
+    const timeline = document.getElementById('timeline');
+
+    // Render
+    DATA.forEach(e => {
+      const div = document.createElement('div');
+      div.className = 'event';
+      div.dataset.era = e.era;
+      div.innerHTML = `<div class="year">${e.y}</div><h3>${e.t}</h3><p>${e.d}</p><span class="tag">${e.era}</span>`;
+      timeline.appendChild(div);
+    });
+
+    // Filter
+    document.querySelector('.filters').addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      const era = e.target.dataset.era;
+      document.querySelectorAll('.event').forEach(ev => {
+        ev.classList.toggle('hidden', era !== 'all' && ev.dataset.era !== era);
+        if (!ev.classList.contains('hidden')) ev.classList.add('visible');
+      });
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible') });
+    }, { threshold: .15 });
+    document.querySelectorAll('.event').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>

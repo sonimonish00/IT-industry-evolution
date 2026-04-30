@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AI Era — Key Milestones (2022–2026)</title>
+  <meta name="description"
+    content="An interactive timeline of the most impactful moments in the AI revolution, from ChatGPT's launch to the Agent Era.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2e;
+      --text: #e2e2e8;
+      --muted: #8888a0;
+      --accent: #7c6aef;
+      --accent2: #3b82f6;
+      --glow: rgba(124, 106, 239, .12);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased
+    }
+
+    header {
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+      position: relative
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: .5rem
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 300;
+      max-width: 500px;
+      margin: 0 auto
+    }
+
+    /* Wave nav */
+    .wave-nav {
+      display: flex;
+      justify-content: center;
+      gap: .5rem;
+      padding: 2rem 1rem;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 10, 15, .85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .wave-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: .45rem 1rem;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all .25s;
+      font-weight: 500;
+      letter-spacing: .02em
+    }
+
+    .wave-btn:hover,
+    .wave-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--glow)
+    }
+
+    /* Timeline */
+    .timeline {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 6rem;
+      position: relative
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--border) 5%, var(--border) 95%, transparent)
+    }
+
+    .wave-section {
+      margin-bottom: 3rem
+    }
+
+    .wave-label {
+      font-size: .65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      padding-left: 52px;
+      opacity: .8
+    }
+
+    .event {
+      position: relative;
+      padding-left: 52px;
+      margin-bottom: 1.8rem;
+      cursor: pointer
+    }
+
+    .event::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border);
+      border: 2px solid var(--bg);
+      transition: all .3s;
+      z-index: 1
+    }
+
+    .event:hover::before,
+    .event.open::before {
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--glow)
+    }
+
+    .event-date {
+      font-size: .65rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: .05em;
+      margin-bottom: 2px
+    }
+
+    .event-title {
+      font-size: .92rem;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      transition: color .2s
+    }
+
+    .event:hover .event-title {
+      color: var(--accent)
+    }
+
+    .event-co {
+      font-size: .7rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 1px
+    }
+
+    .event-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, opacity .3s;
+      opacity: 0
+    }
+
+    .event.open .event-detail {
+      max-height: 600px;
+      opacity: 1;
+      margin-top: .6rem
+    }
+
+    .event-detail p {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.65;
+      padding: .6rem .8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px
+    }
+
+    .event-detail .tag {
+      display: inline-block;
+      font-size: .6rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 6px;
+      margin-right: 4px;
+      font-weight: 500;
+      background: rgba(124, 106, 239, .1);
+      color: var(--accent);
+      border: 1px solid rgba(124, 106, 239, .15)
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .65rem;
+      border-top: 1px solid var(--border)
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none
+    }
+
+    @media(max-width:500px) {
+      .timeline::before {
+        left: 16px
+      }
+
+      .event {
+        padding-left: 40px
+      }
+
+      .event::before {
+        left: 12px
+      }
+
+      .wave-label {
+        padding-left: 40px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="index.html">Go to IT Industry evolution Page</a>
+
+  <header>
+    <h1>The <span>AI Era</span> Timeline</h1>
+    <p>Only the milestones that reshaped the trajectory. Nov 2022 → Apr 2026.</p>
+  </header>
+
+  <nav class="wave-nav" id="waveNav">
+    <button class="wave-btn active" data-wave="all">All</button>
+    <button class="wave-btn" data-wave="w1">Wave 1 — Shockwave</button>
+    <button class="wave-btn" data-wave="w2">Wave 2 — Open Source</button>
+    <button class="wave-btn" data-wave="w3">Wave 3 — Multimodal</button>
+    <button class="wave-btn" data-wave="w4">Wave 4 — Reasoning</button>
+    <button class="wave-btn" data-wave="w5">Wave 5 — Agents</button>
+  </nav>
+
+  <main class="timeline" id="timeline"></main>
+
+  <footer>Compiled April 30, 2026 · Distilled from the AI Era Master Registry</footer>
+
+  <script>
+    const DATA = [
+      // ── Wave 1 ──
+      { w: "w1", d: "Nov 30, 2022", t: "ChatGPT launches", c: "OpenAI", desc: "100M users in 60 days — fastest consumer product adoption in history. Turned LLMs from a research curiosity into a mass-market product overnight. Google declared 'Code Red.'", tags: ["Foundation Model", "Consumer"] },
+      { w: "w1", d: "Dec 2022", t: "Microsoft invests $10B in OpenAI", c: "Microsoft · Satya Nadella", desc: "Largest single AI investment. Azure became OpenAI's exclusive cloud. Microsoft's market cap rode the AI thesis from $1.8T to $3.3T.", tags: ["Investment", "Infrastructure"] },
+      { w: "w1", d: "Feb 2023", t: "LLaMA 1 released & leaked", c: "Meta AI", desc: "First frontier-quality open-weight models (7B–65B). Leaked within days and triggered the entire open-source AI movement. The single most consequential model release for democratizing AI.", tags: ["Open Source", "Foundation Model"] },
+      { w: "w1", d: "Mar 14, 2023", t: "GPT-4 released", c: "OpenAI", desc: "Passed the bar exam (90th percentile), analyzed images, 32K context. A generational leap over GPT-3.5 that set the frontier benchmark for over a year.", tags: ["Foundation Model"] },
+      { w: "w1", d: "Mar 2023", t: "llama.cpp — LLMs on a laptop", c: "Georgi Gerganov", desc: "C/C++ inference of LLaMA on CPU. Proved LLMs could run on consumer hardware — no GPU, no cloud, completely offline. Foundation of Ollama, LM Studio, and the entire local AI movement.", tags: ["Open Source", "Infrastructure"] },
+      { w: "w1", d: "Early 2023", t: "LangChain becomes the LLM framework", c: "Harrison Chase", desc: "Standardized how developers connect LLMs to tools, databases, and each other. 90K+ GitHub stars. Defined the 'chain' and 'agent' vocabulary the industry still uses.", tags: ["Framework"] },
+      { w: "w1", d: "Jan 2023", t: "AutoGPT — first autonomous AI agent", c: "Toran Bruce Richards", desc: "Gave GPT-4 a goal and let it break it down, browse the web, and act autonomously. 160K+ stars. Proved agents were possible — and showed their limitations.", tags: ["Agent", "Open Source"] },
+      { w: "w1", d: "Aug 2022 – Jan 2023", t: "Stable Diffusion & Midjourney v5", c: "Stability AI · Midjourney", desc: "Stable Diffusion open-sourced image generation. Midjourney v5 produced photorealistic images indistinguishable from photography. Together they ended the 'AI images look fake' era.", tags: ["Image Gen"] },
+
+      // ── Wave 2 ──
+      { w: "w2", d: "May 2023", t: "Google's 'We Have No Moat' memo leaks", c: "Google (internal)", desc: "An internal Google memo argued neither Google nor OpenAI could maintain a moat because open-source was closing the gap faster than either could innovate. Defined the open vs. closed debate.", tags: ["Industry"] },
+      { w: "w2", d: "Jul 2023", t: "LLaMA 2 — open source goes commercial", c: "Meta AI", desc: "First frontier open model with a commercial license. Companies could finally build products on open weights legally. The most downloaded and fine-tuned model of 2023.", tags: ["Open Source", "Foundation Model"] },
+      { w: "w2", d: "Sep 2023", t: "Mistral 7B — small model, big impact", c: "Mistral AI", desc: "7B params outperformed LLaMA 2 13B. Proved training quality > raw scale. Apache 2.0 license — the most permissive frontier license ever. Changed how the industry thought about efficiency.", tags: ["Open Source", "Foundation Model"] },
+      { w: "w2", d: "Apr 2023", t: "QLoRA — fine-tuning for $300", c: "Tim Dettmers et al.", desc: "4-bit quantized LoRA made it possible to fine-tune frontier models on a single GPU for hundreds of dollars instead of millions. Democratized model customization.", tags: ["Open Source", "Research"] },
+      { w: "w2", d: "2023", t: "RAG becomes the standard architecture", c: "LangChain · LlamaIndex", desc: "Retrieval-Augmented Generation — embed documents, store in vector DB, retrieve into prompts — became THE pattern for enterprise AI. Every IT company built their first AI product as a RAG pipeline.", tags: ["Architecture"] },
+      { w: "w2", d: "Mar 2023", t: "Ollama — local AI, one command", c: "Jeffrey Morgan", desc: "Made running open LLMs as simple as 'ollama run llama2'. 90K+ GitHub stars. Became the standard local AI runtime — critical for privacy, cost, and sovereignty.", tags: ["Open Source", "Infrastructure"] },
+      { w: "w2", d: "2023", t: "GitHub Copilot hits mainstream", c: "GitHub / Microsoft", desc: "1.8M paid subscribers. India became Copilot's largest market outside the US. TCS licensed for 150K devs. The first AI tool to genuinely change how professional software is written.", tags: ["Coding"] },
+
+      // ── Wave 3 ──
+      { w: "w3", d: "Nov 2023", t: "OpenAI DevDay — GPT-4 Turbo & Assistants API", c: "OpenAI", desc: "128K context, 3× cheaper, JSON mode, Assistants API with persistent memory and tool use, the GPT Store. Moved from 'chatbot' to 'platform'.", tags: ["Foundation Model", "Platform"] },
+      { w: "w3", d: "Dec 2023", t: "Gemini 1.0 — Google's troubled launch", c: "Google DeepMind", desc: "Google's 'natively multimodal' model launched with a demonstration video later found to be partly staged. Trust damage, but set up the architecture for the much better Gemini 1.5.", tags: ["Foundation Model"] },
+      { w: "w3", d: "Dec 2023", t: "Mixtral 8x7B — MoE goes mainstream", c: "Mistral AI", desc: "Mixture of Experts: 45B total params, only 12.9B active per token. Matched GPT-3.5 quality at a fraction of the cost. Proved MoE was the future architecture — later adopted by GPT-4, Gemini, LLaMA 4.", tags: ["Open Source", "Architecture"] },
+      { w: "w3", d: "Feb 2024", t: "Gemini 1.5 Pro — 1M token context", c: "Google DeepMind", desc: "Feed an entire codebase, a year of emails, or an 11-hour video into one prompt. Partially obsoleted RAG for medium document sets. Redefined 'long context'.", tags: ["Foundation Model"] },
+      { w: "w3", d: "Mar 2024", t: "Claude 3 — first model to beat GPT-4", c: "Anthropic", desc: "Claude 3 Opus was the first model to match and exceed GPT-4 on MMLU, HumanEval, and real-world use. Three-tier model (Haiku/Sonnet/Opus) set the pricing template others followed.", tags: ["Foundation Model"] },
+      { w: "w3", d: "Feb 15, 2024", t: "Sora announced — 60s photorealistic video", c: "OpenAI", desc: "Generated 60-second videos with consistent characters, working physics, and complex scenes. Qualitatively different from all prior 4-second clips. Shocked the film industry.", tags: ["Video Gen"] },
+      { w: "w3", d: "Late 2023", t: "Cursor — the AI-first code editor", c: "Anysphere", desc: "Not just autocomplete but AI that rewrites files, explains codebases, and generates tests across projects. $2.5B valuation, 500K daily users. Became synonymous with AI-assisted development.", tags: ["Coding"] },
+      { w: "w3", d: "Dec 2023", t: "Perplexity AI — AI-native search", c: "Aravind Srinivas (IIT Madras)", desc: "Ask a question, get a cited answer instead of 10 blue links. $9B valuation, 100M+ monthly queries. The most credible threat to Google Search since Google.", tags: ["Application"] },
+      { w: "w3", d: "Nov 2023", t: "ElevenLabs — voice cloning goes mainstream", c: "ElevenLabs", desc: "Clone any voice from a 1-minute sample. Ultra-natural TTS in 28 languages. $1.1B valuation. Transformed podcasting, audiobooks, and dubbing — and raised deepfake concerns.", tags: ["Audio Gen"] },
+
+      // ── Wave 4 ──
+      { w: "w4", d: "May 2024", t: "GPT-4o — the 'omni' model", c: "OpenAI", desc: "Natively processed text, images, and audio in one model. <320ms voice latency. Made the free tier dramatically more capable. Hindi voice mode launched.", tags: ["Foundation Model", "Multimodal"] },
+      { w: "w4", d: "Jun 2024", t: "Claude 3.5 Sonnet — the coding king", c: "Anthropic", desc: "Definitively outperformed GPT-4o on coding. Cursor switched its default to it. Every serious AI coding workflow ran on Claude 3.5 Sonnet. Defined the 'best model for code' category.", tags: ["Foundation Model", "Coding"] },
+      { w: "w4", d: "Jul 2024", t: "LLaMA 3.1 405B — open matches closed", c: "Meta AI", desc: "First open-weight model matching GPT-4o on frontier tasks. The moment the open/closed gap effectively closed. 128K context, 8 languages, free commercial use.", tags: ["Open Source", "Foundation Model"] },
+      { w: "w4", d: "Sep 12, 2024", t: "OpenAI o1 — the first reasoning model", c: "OpenAI", desc: "'Thinks' for 10–60 seconds before answering using chain-of-thought. Dramatically better on hard math, science, and code. Redefined what AI 'intelligence' meant — inference-time compute scaling.", tags: ["Foundation Model", "Reasoning"] },
+      { w: "w4", d: "Apr 2024", t: "Phi-3 — tiny models punch above weight", c: "Microsoft Research", desc: "3.8B params matched GPT-3.5 on many benchmarks. Trained on 'textbook-quality' synthetic data. Proved small, well-trained models could rival models 10× their size. Enabled on-device AI.", tags: ["Open Source", "Edge AI"] },
+      { w: "w4", d: "Jun 2024", t: "Apple Intelligence announced", c: "Apple", desc: "On-device AI for iPhone/iPad/Mac — writing, image gen, smarter Siri. Ran on-device for privacy. Set the template for 'AI at the edge' for a billion Apple devices.", tags: ["Edge AI", "Consumer"] },
+      { w: "w4", d: "Aug 2024", t: "EU AI Act enforcement begins", c: "European Union", desc: "World's first comprehensive AI law. Classified AI by risk level, banned real-time biometric surveillance, required frontier model transparency. Set the global regulatory template.", tags: ["Regulation"] },
+
+      // ── Wave 5 ──
+      { w: "w5", d: "Nov 25, 2024", t: "MCP — the 'USB standard' for AI", c: "Anthropic", desc: "Model Context Protocol — an open standard for connecting any AI to any tool. Adopted by OpenAI, Google, Microsoft within months. 2,000+ MCP servers by Apr 2026. The most important AI infra standard since the API format.", tags: ["Standard", "Infrastructure"] },
+      { w: "w5", d: "Nov 2024", t: "Computer Use — AI controls your screen", c: "Anthropic (Claude 3.5 v2)", desc: "First AI model that could click buttons, fill forms, and navigate software like a human. Screenshot→action loop. Pioneered the AI-computer interface.", tags: ["Agent"] },
+      { w: "w5", d: "Nov 2024", t: "Bolt.new & 'vibe coding' begins", c: "StackBlitz · Lovable · v0", desc: "Describe an app → AI writes, runs, and deploys it in-browser. Non-programmers building full-stack apps. 1M+ users. Kicked off the 'vibe coding' movement Karpathy later named.", tags: ["Coding", "Consumer"] },
+      { w: "w5", d: "Jan 20, 2025", t: "DeepSeek R1 — the $6M earthquake", c: "DeepSeek (China)", desc: "Frontier reasoning competitive with o1, trained for ~$6M vs. $100M+. Open weights (MIT). Nvidia lost $600B market cap in one day. Forced global reassessment of AI economics, chip demand, and Western AI dominance.", tags: ["Foundation Model", "Open Source", "Reasoning"] },
+      { w: "w5", d: "Dec 2024", t: "OpenAI o3 — 87.5% on ARC-AGI", c: "OpenAI", desc: "Scored 87.5% on ARC-AGI (human avg: 85%), the benchmark designed to resist AI. Triggered the 'are we at AGI?' debate. o3-mini made reasoning affordable.", tags: ["Foundation Model", "Reasoning"] },
+      { w: "w5", d: "Feb 2025", t: "'Vibe Coding' coined by Karpathy", c: "Andrej Karpathy", desc: "Named the paradigm shift: writing software by describing intent, not implementation. ~30-40% of new code in the US involved significant AI generation by 2025.", tags: ["Industry", "Coding"] },
+      { w: "w5", d: "Mar 2025", t: "Gemini 2.5 Pro — Google reclaims #1", c: "Google DeepMind", desc: "Topped LMSYS Chatbot Arena. 1M token context, Deep Think reasoning, natively multimodal. First Google model to win the #1 spot. Forced Anthropic and OpenAI to accelerate.", tags: ["Foundation Model"] },
+      { w: "w5", d: "2025", t: "LLaMA 4 — 10M token context, open", c: "Meta AI", desc: "Scout (10M context, 109B MoE), Maverick (GPT-4o level), Behemoth (2T params, training). Natively multimodal. 200+ languages. Set new records for open-source scale and capability.", tags: ["Open Source", "Foundation Model"] },
+      { w: "w5", d: "Apr 2025", t: "Cursor Background Agents", c: "Anysphere", desc: "AI coding agents that work on your codebase in the cloud while you sleep, submitting PRs for review. The clearest signal of AI doing development work, not just assisting it.", tags: ["Coding", "Agent"] },
+      { w: "w5", d: "Apr 2026", t: "Claude 4 (Opus 4, Sonnet 4.6)", c: "Anthropic", desc: "Current frontier. Native MCP, stable Computer Use, Extended Thinking, multi-agent coordination. Competing head-to-head with GPT-4.1 and Gemini 2.5 Pro.", tags: ["Foundation Model"] },
+      { w: "w5", d: "2024–2026", t: "India's AI sovereignty push", c: "Sarvam AI · Krutrim · IndiaAI Mission", desc: "Sarvam ($65M+ raised) built India-first language models. Krutrim became India's first AI unicorn. IndiaAI Mission deployed 10,000 GPU cluster with ₹10,372cr ($1.2B) budget. India bet on building its own AI stack.", tags: ["India", "Infrastructure"] },
+    ];
+
+    const tl = document.getElementById('timeline');
+    const nav = document.getElementById('waveNav');
+    const waveLabels = { w1: 'Wave 1 — The ChatGPT Shockwave (Nov 2022 – Mar 2023)', w2: 'Wave 2 — The Open-Source Uprising (Apr – Sep 2023)', w3: 'Wave 3 — Multimodal Explosion (Oct 2023 – Mar 2024)', w4: 'Wave 4 — The Reasoning Revolution (Apr – Sep 2024)', w5: 'Wave 5 — The Agent Era (Oct 2024 – Apr 2026)' };
+
+    function render(filter) {
+      tl.innerHTML = '';
+      let lastW = '';
+      DATA.forEach((e, i) => {
+        if (filter !== 'all' && e.w !== filter) return;
+        if (e.w !== lastW) {
+          lastW = e.w;
+          const lbl = document.createElement('div');
+          lbl.className = 'wave-section';
+          lbl.innerHTML = `<div class="wave-label">${waveLabels[e.w]}</div>`;
+          tl.appendChild(lbl);
+        }
+        const el = document.createElement('div');
+        el.className = 'event';
+        el.setAttribute('data-idx', i);
+        el.innerHTML = `
+      <div class="event-date">${e.d}</div>
+      <div class="event-title">${e.t}</div>
+      <div class="event-co">${e.c}</div>
+      <div class="event-detail">
+        <p>${e.desc}${e.tags.map(t => `<span class="tag">${t}</span>`).join('')}</p>
+      </div>`;
+        el.addEventListener('click', () => el.classList.toggle('open'));
+        tl.lastElementChild.appendChild(el);
+      });
+    }
+
+    nav.addEventListener('click', e => {
+      if (!e.target.classList.contains('wave-btn')) return;
+      nav.querySelectorAll('.wave-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      render(e.target.dataset.wave);
+    });
+
+    render('all');
+  </script>
+</body>
+
+</html>
